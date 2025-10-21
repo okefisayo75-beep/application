@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sign In</title>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your account</p>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            Login successful! Welcome back.
+        </div>
+        
+        <div id="errorMessage" class="error-message">
+            Invalid email or password. Please try again.
+        </div>
+        
+        <form id="loginForm">
+            {{forms.errors}}
+            <div class="form-group">
+                <label for="email">Email Address</label>
+               {{form.email}}
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                {{form.password}}
+            </div>
+            
+            <div class="forgot-password">
+                <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="login-btn">Sign In</button>
+        </form>
+        
+        <div class="divider">
+            <span>Don't have an account?</span>
+        </div>
+        
+        <div class="register-link">
+            <p>Join thousands of users already using our platform</p>
+            <a href="{% url 'acountregistration' %}" class="register-btn">Create New Account</a>
+        </div>
+    </div>
+</body>
+</html>

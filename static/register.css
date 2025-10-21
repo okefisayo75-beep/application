@@ -1,0 +1,299 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Main container */
+.register-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+}
+
+/* Header styles */
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.register-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Form layout */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #11998e;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+}
+
+.form-group input.valid {
+    border-color: #28a745;
+}
+
+.form-group input.invalid {
+    border-color: #dc3545;
+}
+
+/* Field error messages */
+.field-error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+/* Password strength indicator */
+.password-strength {
+    height: 4px;
+    background: #e1e5e9;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.password-strength.weak .password-strength-bar {
+    width: 33%;
+    background: #ff4757;
+}
+
+.password-strength.medium .password-strength-bar {
+    width: 66%;
+    background: #ffa502;
+}
+
+.password-strength.strong .password-strength-bar {
+    width: 100%;
+    background: #11998e;
+}
+
+/* Password requirements */
+.password-requirements {
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.requirement::before {
+    content: '✗';
+    color: #ff4757;
+    margin-right: 8px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.requirement.met {
+    color: #11998e;
+}
+
+.requirement.met::before {
+    content: '✓';
+    color: #11998e;
+}
+
+/* Terms checkbox */
+.terms-checkbox {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    margin-top: 3px;
+    width: auto;
+    min-width: 16px;
+    height: 16px;
+    accent-color: #11998e;
+}
+
+.terms-checkbox label {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.terms-checkbox a {
+    color: #11998e;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.terms-checkbox a:hover {
+    color: #0d7377;
+    text-decoration: underline;
+}
+
+/* Register button */
+.register-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 20px 0;
+}
+
+.register-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+}
+
+.register-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+/* Login link section */
+.login-link {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.login-link p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.login-btn-link {
+    background: none;
+    border: 2px solid #11998e;
+    color: #11998e;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.login-btn-link:hover {
+    background: #11998e;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Message styles */
+.success-message {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    display: none;
+}
+
+.error-message {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    display: none;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .register-container {
+        margin: 10px;
+        padding: 30px 20px;
+    }
+    
+    .register-header h1 {
+        font-size: 28px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+}
